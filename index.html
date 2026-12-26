@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Личный кабинет специалиста — Новая помощь бизнесу • Пермский край</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -30,12 +30,24 @@
       --radius-sm: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
     .hidden { display: none !important; }
     .icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     .icon-sm { width: 14px; height: 14px; }
-    .icon-lg { width: 20px; height: 20px; }
     .header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -46,22 +58,22 @@
     .header-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--accent) 0%, #0077ff 100%);
       color: #fff;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -70,36 +82,43 @@
     }
     .brand-meta { display: flex; flex-direction: column; }
     .brand-kicker {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--accent-dark);
     }
-    .brand-title { font-size: 16px; font-weight: 800; color: var(--text); }
-    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .profile-chip {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      padding: 4px 14px 4px 6px;
+      padding: 4px 12px 4px 5px;
       border-radius: 99px;
       cursor: pointer;
       transition: 0.2s;
+      max-width: 220px;
     }
     .profile-chip:hover { border-color: var(--accent); }
+    .profile-chip span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .avatar-img {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       object-fit: cover;
       background: #e5e7eb;
+      flex-shrink: 0;
     }
     .avatar-fallback {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--accent-soft);
       color: var(--accent-dark);
@@ -108,6 +127,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
     .field { margin-bottom: 16px; }
     .field label {
@@ -117,16 +137,21 @@
       color: var(--text);
       margin-bottom: 6px;
     }
+    /* font-size: 16px предотвращает автоматическое приближение экрана на iOS и Android */
     .input, .select {
       width: 100%;
       padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 14px;
+      font-size: 16px;
       color: var(--text);
       background: var(--surface);
       transition: all 0.2s;
       outline: none;
+      -webkit-appearance: none;
+    }
+    @media (min-width: 768px) {
+      .input, .select { font-size: 14px; }
     }
     .input:focus, .select:focus {
       border-color: var(--accent);
@@ -138,36 +163,37 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
+      gap: 7px;
+      padding: 12px 18px;
       border-radius: var(--radius-sm);
       font-size: 14px;
       font-weight: 600;
       border: none;
       cursor: pointer;
       transition: all 0.2s;
+      touch-action: manipulation;
     }
     .btn-primary { background: var(--accent); color: #fff; width: 100%; }
     .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; font-size: 13px; }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; font-size: 13px; }
     .btn-ghost:hover { background: var(--surface-soft); border-color: #d1d5db; }
-    .btn-accent-soft { background: var(--accent-soft); color: var(--accent-dark); padding: 8px 14px; font-size: 13px; }
+    .btn-accent-soft { background: var(--accent-soft); color: var(--accent-dark); padding: 8px 12px; font-size: 13px; }
     .btn-accent-soft:hover { background: #d0f0f2; }
-    .btn-danger { background: var(--danger-bg); color: var(--danger-text); padding: 7px 12px; font-size: 13px; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); padding: 8px 12px; font-size: 13px; }
     .btn-danger:hover { background: #fee2e2; }
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 20px 16px;
     }
     .auth-card {
       background: var(--surface);
       width: 100%;
       max-width: 440px;
-      padding: 32px;
+      padding: 28px 24px;
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
       border: 1px solid var(--border);
@@ -188,30 +214,22 @@
       text-align: center;
     }
 
-    /* Интерактивный тур (подсветка + стрелка) */
-    .tour-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.58);
-      z-index: 80;
-      transition: opacity 0.2s;
-    }
     .tour-highlight {
       position: relative !important;
       z-index: 90 !important;
-      box-shadow: 0 0 0 4px var(--accent), 0 0 0 9999px rgba(17, 24, 39, 0.58) !important;
+      box-shadow: 0 0 0 4px var(--accent), 0 0 0 9999px rgba(17, 24, 39, 0.62) !important;
       border-radius: var(--radius-md);
       background-color: var(--surface);
     }
     .tour-popover {
       position: fixed;
       z-index: 100;
-      width: 320px;
-      max-width: calc(100vw - 32px);
+      width: 330px;
+      max-width: calc(100vw - 24px);
       background: var(--surface);
       border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      padding: 18px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
       border: 2px solid var(--accent);
     }
     .tour-arrow {
@@ -235,21 +253,22 @@
       display: flex;
       justify-content: space-between;
     }
-    .tour-popover h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .tour-popover h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
     .tour-popover p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.45; }
     .tour-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .main-wrap { max-width: 1200px; margin: 24px auto; padding: 0 20px 60px; }
+    .main-wrap { max-width: 1200px; margin: 20px auto; padding: 0 16px 60px; }
 
-    .nav-pills { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+    .nav-pills { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
     .nav-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: var(--radius-md);
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
@@ -263,17 +282,16 @@
 
     .layout-grid {
       display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 24px;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
       align-items: start;
     }
-    @media (max-width: 920px) { .layout-grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow-sm);
     }
     .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
@@ -288,16 +306,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
-    .step-title { font-size: 17px; font-weight: 700; }
+    .step-title { font-size: 16.5px; font-weight: 700; }
 
-    .chips-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chips-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .time-chip {
-      padding: 6px 11px;
+      padding: 8px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
       user-select: none;
@@ -311,47 +330,45 @@
       font-weight: 600;
     }
 
-    /* Профиль специалиста */
-    .profile-layout { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
-    @media (max-width: 820px) { .profile-layout { grid-template-columns: 1fr; } }
+    .profile-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
     .profile-avatar-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 28px 20px;
+      padding: 26px 20px;
     }
     .profile-big-avatar {
-      width: 132px;
-      height: 132px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid var(--accent-soft);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: var(--surface-soft);
     }
     .profile-big-fallback {
-      width: 132px;
-      height: 132px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       background: var(--accent-soft);
       color: var(--accent-dark);
-      font-size: 44px;
+      font-size: 42px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
     .stat-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 14px;
     }
-    .stat-val { font-size: 24px; font-weight: 800; color: var(--accent-dark); }
-    .stat-lbl { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--accent-dark); }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th {
@@ -387,18 +404,16 @@
     .lead-item {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 18px;
-      margin-bottom: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
       background: var(--surface);
-      transition: 0.2s;
     }
-    .lead-item:hover { border-color: #cbd5e1; }
     .lead-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--surface-soft);
@@ -410,23 +425,23 @@
       gap: 6px;
       background: var(--accent-soft);
       color: var(--accent-dark);
-      padding: 5px 12px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
     .lead-meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
       font-size: 14px;
       margin-bottom: 12px;
     }
     .lead-note {
       background: var(--surface-soft);
-      padding: 12px 14px;
+      padding: 12px;
       border-radius: var(--radius-sm);
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-secondary);
     }
     .file-link {
@@ -438,7 +453,6 @@
       font-size: 13.5px;
       text-decoration: none;
     }
-    .file-link:hover { text-decoration: underline; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55);
@@ -448,17 +462,67 @@
     .modal-box {
       background: var(--surface);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: 22px;
       width: 100%;
       max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
       box-shadow: var(--shadow-md);
     }
     .toast {
-      position: fixed; bottom: 24px; right: 24px;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: var(--text); color: #fff;
-      padding: 13px 20px; border-radius: var(--radius-sm);
-      font-size: 14px; font-weight: 500;
+      padding: 12px 18px; border-radius: var(--radius-sm);
+      font-size: 13.5px; font-weight: 500;
       box-shadow: var(--shadow-md); z-index: 120; display: none;
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+
+    /* МОБИЛЬНАЯ АДАПТАЦИЯ */
+    @media (max-width: 900px) {
+      .layout-grid, .profile-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .header-inner { padding: 10px 14px; }
+      .brand-title { font-size: 14px; }
+      .header-controls { width: 100%; justify-content: space-between; }
+      .profile-chip { max-width: 100%; flex: 1; }
+      .nav-pills { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .nav-pill { width: 100%; justify-content: flex-start; padding: 12px 16px; }
+      .card { padding: 18px 16px; border-radius: 16px; }
+
+      /* Превращаем таблицу расписания в удобные карточки на телефоне */
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        margin-bottom: 12px;
+        background: var(--surface-soft);
+      }
+      td {
+        padding: 4px 0;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      td:last-child {
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        justify-content: flex-end;
+      }
+      td:last-child::before { display: none; }
     }
   </style>
 </head>
@@ -476,11 +540,11 @@
       <div id="loginForm">
         <div class="field">
           <label>Логин</label>
-          <input type="text" id="loginUser" class="input" placeholder="Введите выданный логин" onkeydown="if(event.key==='Enter') handleLogin()">
+          <input type="text" id="loginUser" class="input" autocomplete="username" placeholder="Введите выданный логин" onkeydown="if(event.key==='Enter') handleLogin()">
         </div>
         <div class="field">
           <label>Пароль</label>
-          <input type="password" id="loginPass" class="input" placeholder="Введите пароль" onkeydown="if(event.key==='Enter') handleLogin()">
+          <input type="password" id="loginPass" class="input" autocomplete="current-password" placeholder="Введите пароль" onkeydown="if(event.key==='Enter') handleLogin()">
         </div>
         <button type="button" class="btn btn-primary" id="btnDoLogin" onclick="handleLogin()">
           <svg class="icon" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
@@ -517,13 +581,11 @@
             <span id="currentUserBadge" style="font-size:13px; font-weight:600; color:var(--text-secondary);">Специалист</span>
           </div>
 
-          <button type="button" class="btn btn-ghost" onclick="syncData()">
+          <button type="button" class="btn btn-ghost" onclick="syncData()" title="Обновить данные">
             <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-            Обновить
           </button>
-          <button type="button" class="btn btn-ghost" onclick="logout()">
+          <button type="button" class="btn btn-ghost" onclick="logout()" title="Выйти">
             <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            Выйти
           </button>
         </div>
       </div>
@@ -584,9 +646,9 @@
           <div class="step-head" style="justify-content:space-between; flex-wrap:wrap;">
             <div style="display:flex; align-items:center; gap:10px;">
               <div class="step-num">2</div>
-              <div class="step-title">Актуальный график в таблице</div>
+              <div class="step-title">Актуальный график</div>
             </div>
-            <select id="schedFilterSpec" class="select" style="width:auto; min-width:210px;" onchange="renderScheduleTable()">
+            <select id="schedFilterSpec" class="select" style="width:auto; min-width:190px; max-width:100%;" onchange="renderScheduleTable()">
               <option value="">Все специалисты</option>
             </select>
           </div>
@@ -617,11 +679,11 @@
               <div class="step-num">2</div>
               <div class="step-title">Заявки предпринимателей</div>
             </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <select id="leadsFilterSpec" class="select" style="width:auto; min-width:200px;" onchange="renderLeadsList()">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; width:100%; max-width:480px;">
+              <select id="leadsFilterSpec" class="select" style="flex:1; min-width:180px;" onchange="renderLeadsList()">
                 <option value="">Все специалисты</option>
               </select>
-              <input type="text" id="leadsSearchInput" class="input" style="width:240px;" placeholder="Поиск по имени, номеру, теме..." oninput="renderLeadsList()">
+              <input type="text" id="leadsSearchInput" class="input" style="flex:1; min-width:200px;" placeholder="Поиск по имени, номеру, теме..." oninput="renderLeadsList()">
             </div>
           </div>
           <div id="leadsListBox"></div>
@@ -865,7 +927,7 @@
         const popW = pop.offsetWidth || 320;
         const popH = pop.offsetHeight || 200;
 
-        let left = Math.max(16, Math.min(rect.left, window.innerWidth - popW - 16));
+        let left = Math.max(12, Math.min(rect.left, window.innerWidth - popW - 12));
         let top = rect.bottom + 14;
 
         if (top + popH > window.innerHeight - 16 && rect.top - popH - 14 > 16) {
@@ -875,9 +937,12 @@
           arrow.className = 'tour-arrow top';
         }
 
+        const arrowLeft = Math.max(18, Math.min(rect.left - left + 24, popW - 32));
+        arrow.style.left = arrowLeft + 'px';
+
         pop.style.left = left + 'px';
-        pop.style.top = top + 'px';
-      }, 220);
+        pop.style.top = Math.max(12, top) + 'px';
+      }, 240);
     }
 
     async function handleLogin(silent = false) {
@@ -931,7 +996,6 @@
       const isAdmin = u.role === 'admin';
       const initial = specName.trim().charAt(0).toUpperCase() || 'Э';
 
-      // Шапка
       const img = document.getElementById('userAvatarImg');
       const fb = document.getElementById('userAvatarFallback');
       const addInp = document.getElementById('addAvatarInput');
@@ -947,7 +1011,6 @@
         fb.textContent = initial;
       }
 
-      // Вкладка профиля
       const bigImg = document.getElementById('profileBigImg');
       const bigFb = document.getElementById('profileBigFallback');
       if (avatarUrl) {
@@ -1156,10 +1219,10 @@
           .map(t => `<span class="slot-tag">${esc(t)}</span>`).join('');
         return `
           <tr>
-            <td><strong>${esc(r.spec)}</strong></td>
-            <td>${esc(r.date)}</td>
-            <td>${tags || '—'}</td>
-            <td><span class="status-badge ${busy ? 'status-busy' : 'status-free'}">${esc(r.status)}</span></td>
+            <td data-label="Специалист"><strong>${esc(r.spec)}</strong></td>
+            <td data-label="Дата">${esc(r.date)}</td>
+            <td data-label="Время"><div>${tags || '—'}</div></td>
+            <td data-label="Статус"><span class="status-badge ${busy ? 'status-busy' : 'status-free'}">${esc(r.status)}</span></td>
             <td style="white-space:nowrap;">
               <button type="button" class="btn btn-ghost" onclick="openEditModal(${r.row})">${SVG_ICONS.edit} Изменить</button>
               <button type="button" class="btn btn-danger" onclick="removeSlot(${r.row})">${SVG_ICONS.trash} Удалить</button>
