@@ -137,7 +137,6 @@
       color: var(--text);
       margin-bottom: 6px;
     }
-    /* font-size: 16px предотвращает автоматическое приближение экрана на iOS и Android */
     .input, .select {
       width: 100%;
       padding: 12px 14px;
@@ -478,7 +477,6 @@
       max-width: calc(100vw - 32px); text-align: center;
     }
 
-    /* МОБИЛЬНАЯ АДАПТАЦИЯ */
     @media (max-width: 900px) {
       .layout-grid, .profile-layout { grid-template-columns: 1fr; }
     }
@@ -491,7 +489,6 @@
       .nav-pill { width: 100%; justify-content: flex-start; padding: 12px 16px; }
       .card { padding: 18px 16px; border-radius: 16px; }
 
-      /* Превращаем таблицу расписания в удобные карточки на телефоне */
       table, thead, tbody, th, td, tr { display: block; width: 100%; }
       thead { display: none; }
       tbody tr {
@@ -704,7 +701,7 @@
               Загрузить новое фото
             </button>
             <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
-            <p style="font-size:12px; color:var(--muted); margin-top:10px;">Фото сохранится в Google Таблице и сразу обновится на основном сайте.</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:10px;">Фото сохранится на Google Диск и сразу обновится на основном сайте.</p>
           </div>
 
           <div class="card">
@@ -817,7 +814,7 @@
         section: 'profile',
         targetId: 'tourProfileAvatarCard',
         title: '1. Загрузите ваше фото в профиль',
-        desc: 'Нажмите «Загрузить новое фото» в карточке профиля. Снимок сохранится в Google Таблице и автоматически появится рядом с вашим именем на сайте.'
+        desc: 'Нажмите «Загрузить новое фото» в карточке профиля. Снимок сохранится на Google Диск и автоматически появится рядом с вашим именем на сайте.'
       },
       {
         section: 'schedule',
@@ -1004,7 +1001,7 @@
         img.src = avatarUrl;
         img.classList.remove('hidden');
         fb.classList.add('hidden');
-        if (addInp && !addInp.value) addInp.value = avatarUrl;
+        if (addInp && !avatarUrl.startsWith('data:')) addInp.value = avatarUrl;
       } else {
         img.classList.add('hidden');
         fb.classList.remove('hidden');
@@ -1058,10 +1055,15 @@
     async function handleAvatarUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      notify('Загрузка и сохранение фото...');
 
       try {
         const base64 = await compressImage(file, 400);
+
+        // Мгновенно ставим фото в интерфейс без миганий и ожидания
+        session.user.avatar = base64;
+        updateProfileAndAvatarUI();
+        notify('Сохранение фото на Google Диск...');
+
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           body: JSON.stringify({
@@ -1074,13 +1076,17 @@
         });
         const json = await res.json();
         if (json.status === 'ok' && json.avatar) {
-          session.user.avatar = json.avatar;
+          const preload = new Image();
+          preload.onload = () => {
+            session.user.avatar = json.avatar;
+            document.getElementById('addAvatarInput').value = json.avatar;
+            updateProfileAndAvatarUI();
+          };
+          preload.src = json.avatar;
           document.getElementById('addAvatarInput').value = json.avatar;
-          updateProfileAndAvatarUI();
-          notify('Аватар сохранён и обновлён на сайте');
-          await syncData(true);
+          notify('Фото успешно сохранено на Google Диск и обновлено на сайте');
         } else {
-          notify('Ошибка: ' + (json.message || 'Не удалось загрузить фото'));
+          notify('Ошибка: ' + (json.message || 'Не удалось сохранить фото'));
         }
       } catch (err) {
         notify('Ошибка обработки изображения');
@@ -1122,7 +1128,15 @@
           return false;
         }
 
+        const prevLocalAvatar = (session.user && session.user.avatar && session.user.avatar.startsWith('data:'))
+          ? session.user.avatar
+          : '';
+
         session.user = json.user;
+        if (prevLocalAvatar && !session.user.avatar) {
+          session.user.avatar = prevLocalAvatar;
+        }
+
         appData.schedule = json.schedule || [];
         appData.leads = json.leads || [];
         updateProfileAndAvatarUI();
