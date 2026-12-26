@@ -33,7 +33,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
     .hidden { display: none !important; }
-    /* Верхняя шапка */
     .header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -104,7 +103,6 @@
       align-items: center;
       justify-content: center;
     }
-    /* Поля и кнопки */
     .field { margin-bottom: 16px; }
     .field label {
       display: block;
@@ -151,7 +149,6 @@
     .btn-ghost:hover { background: var(--surface-soft); border-color: #d1d5db; }
     .btn-danger { background: var(--danger-bg); color: var(--danger-text); padding: 7px 12px; font-size: 13px; }
     .btn-danger:hover { background: #fee2e2; }
-    /* Экран входа и регистрации */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
@@ -162,47 +159,92 @@
     .auth-card {
       background: var(--surface);
       width: 100%;
-      max-width: 450px;
+      max-width: 440px;
       padding: 32px;
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
       border: 1px solid var(--border);
     }
-    .auth-top { text-align: center; margin-bottom: 24px; }
+    .auth-top { text-align: center; margin-bottom: 22px; }
     .auth-top .brand-logo { margin: 0 auto 12px; width: 50px; height: 50px; font-size: 16px; }
     .auth-top h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
     .auth-top p { font-size: 13px; color: var(--muted); }
 
-    .auth-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .auth-notice {
       background: var(--surface-soft);
-      padding: 4px;
-      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
-    .auth-tab {
-      padding: 9px;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 18px;
       text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 8px;
-      cursor: pointer;
-      color: var(--muted);
-      border: none;
-      background: transparent;
-      transition: 0.2s;
     }
-    .auth-tab.active {
+
+    /* Блок пошаговой инструкции со стрелочками */
+    .guide-banner {
       background: var(--surface);
-      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow-sm);
     }
-    /* Основной контейнер кабинета */
-    .main-wrap { max-width: 1200px; margin: 28px auto; padding: 0 20px 60px; }
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .guide-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .guide-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .guide-step {
+      flex: 1 1 200px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .guide-step-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .guide-step h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+    .guide-step p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
+    .guide-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 0 2px;
+    }
+    @media (max-width: 860px) { .guide-arrow { display: none; } }
+    .main-wrap { max-width: 1200px; margin: 24px auto; padding: 0 20px 60px; }
 
-    .nav-pills { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .nav-pills { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
     .nav-pill {
       padding: 11px 20px;
       border-radius: var(--radius-md);
@@ -250,7 +292,6 @@
     }
     .step-title { font-size: 17px; font-weight: 700; }
 
-    /* Чипы часов */
     .chips-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .time-chip {
       padding: 6px 11px;
@@ -270,7 +311,6 @@
       color: #fff;
       font-weight: 600;
     }
-    /* Таблица графика */
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th {
@@ -303,7 +343,6 @@
     .status-free { background: var(--success-bg); color: var(--success-text); }
     .status-busy { background: var(--danger-bg); color: var(--danger-text); }
 
-    /* Карточки заявок клиентов */
     .lead-item {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -347,7 +386,6 @@
       color: var(--text-secondary);
     }
 
-    /* Модалка и тост */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
@@ -371,62 +409,6 @@
   </style>
 </head>
 <body>
-  <!-- ЭКРАН АВТОРИЗАЦИИ И РЕГИСТРАЦИИ -->
-  <div id="authScreen" class="auth-wrapper">
-    <div class="auth-card">
-      <div class="auth-top">
-        <div class="brand-logo">НПБ</div>
-        <div class="brand-kicker">ПАРТИЯ НОВЫЕ ЛЮДИ • ПЕРМСКИЙ КРАЙ</div>
-        <h1>Новая помощь бизнесу</h1>
-        <p>Кабинет эксперта для управления графиком и заявками</p>
-      </div>
-
-      <div class="auth-switch">
-        <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">Вход</button>
-        <button type="button" class="auth-tab" id="tabRegBtn" onclick="switchAuthMode('register')">Регистрация</button>
-      </div>
-
-      <div class="field">
-        <label>Ссылка на Google Apps Script</label>
-        <input type="url" id="scriptUrlInput" class="input" placeholder="https://google.com">
-      </div>
-
-      <!-- ФОРМА ВХОДА -->
-      <div id="loginForm">
-        <div class="field">
-          <label>Логин</label>
-          <input type="text" id="loginUser" class="input" placeholder="Введите ваш логин">
-        </div>
-        <div class="field">
-          <label>Пароль</label>
-          <input type="password" id="loginPass" class="input" placeholder="Введите пароль">
-        </div>
-        <button type="button" class="btn btn-primary" id="btnDoLogin" onclick="handleLogin()">Войти в кабинет</button>
-      </div>
-
-      <!-- ФОРМА РЕГИСТРАЦИИ -->
-      <div id="registerForm" class="hidden">
-        <div class="field">
-          <label>ФИО специалиста (как на сайте)</label>
-          <input type="text" id="regSpec" class="input" placeholder="Например: Мухамова Юлия Артуровна">
-          <div class="field-hint">Указывайте точное ФИО, чтобы заявки привязывались к вам</div>
-        </div>
-        <div class="field">
-          <label>Придумайте логин</label>
-          <input type="text" id="regUser" class="input" placeholder="Например: mukhamova">
-        </div>
-        <div class="field">
-          <label>Придумайте пароль</label>
-          <input type="password" id="regPass" class="input" placeholder="Минимум 6 символов">
-        </div>
-        <div class="field">
-          <label>Код приглашения от координатора</label>
-          <input type="text" id="regCode" class="input" placeholder="Код доступа (например: NPB2026)">
-        </div>
-        <button type="button" class="btn btn-primary" id="btnDoReg" onclick="handleRegister()">Зарегистрироваться</button>
-      </div>
-    </div>
-  </div>
   <!-- ОСНОВНОЙ КАБИНЕТ СПЕЦИАЛИСТА -->
   <div id="cabinetScreen" class="hidden">
     <header class="header">
@@ -455,6 +437,40 @@
     </header>
 
     <main class="main-wrap">
+      <!-- ПОШАГОВАЯ ИНСТРУКЦИЯ СО СТРЕЛОЧКАМИ -->
+      <div class="guide-banner">
+        <div class="guide-header" onclick="toggleGuide()">
+          <div class="guide-title">🧭 Как работать в кабинете — пошаговая инструкция</div>
+          <span id="guideToggleText" style="font-size:13px; font-weight:600; color:var(--accent-dark);">Свернуть ▲</span>
+        </div>
+
+        <div id="guideFlowBox" class="guide-flow">
+          <div class="guide-step">
+            <span class="guide-step-badge">Шаг 1</span>
+            <h4>Загрузите фото</h4>
+            <p>Нажмите <strong>«📷 Фото»</strong> вверху справа — аватар сохранится в базе и появится на сайте.</p>
+          </div>
+          <div class="guide-arrow">→</div>
+          <div class="guide-step">
+            <span class="guide-step-badge">Шаг 2</span>
+            <h4>Выберите дату и часы</h4>
+            <p>Укажите дату приёма и кликните по свободным часам (например: 10:00, 14:00, 18:00).</p>
+          </div>
+          <div class="guide-arrow">→</div>
+          <div class="guide-step">
+            <span class="guide-step-badge">Шаг 3</span>
+            <h4>Опубликуйте на сайт</h4>
+            <p>Нажмите <strong>«Опубликовать слоты»</strong> — время сразу станет доступно для записи клиентов.</p>
+          </div>
+          <div class="guide-arrow">→</div>
+          <div class="guide-step">
+            <span class="guide-step-badge">Шаг 4</span>
+            <h4>Смотрите заявки</h4>
+            <p>Перейдите во вкладку <strong>«2. Записи клиентов»</strong> — там видны контакты, суть вопроса и файлы.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="nav-pills">
         <button type="button" class="nav-pill active" id="navSched" onclick="switchSection('schedule')">1. Расписание приёма</button>
         <button type="button" class="nav-pill" id="navLeads" onclick="switchSection('leads')">2. Записи клиентов (<span id="leadsCounter">0</span>)</button>
@@ -579,11 +595,9 @@
 
   <div id="toast" class="toast"></div>
   <script>
-    // Вставь сюда свою ссылку Google Apps Script, чтобы она подставлялась автоматически:
-    const DEFAULT_SCRIPT_URL = '';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8KoxJKEodaS64pKR8ELDx77J-zXXqMwq5Ygg992I4ST4dn4wDjKfTWssxWv_sgRox/exec';
 
     let session = {
-      url: localStorage.getItem('npb_url') || DEFAULT_SCRIPT_URL,
       login: localStorage.getItem('npb_login') || '',
       password: localStorage.getItem('npb_pass') || '',
       user: null
@@ -593,13 +607,12 @@
     const HOURS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
 
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('scriptUrlInput').value = session.url;
       document.getElementById('addDateInput').value = new Date().toISOString().split('T')[0];
 
       const chipsBox = document.getElementById('hourChips');
       chipsBox.innerHTML = HOURS.map(h => `<div class="time-chip" onclick="toggleHour(this, '${h}')">${h}</div>`).join('');
 
-      if (session.url && session.login && session.password) {
+      if (session.login && session.password) {
         document.getElementById('loginUser').value = session.login;
         document.getElementById('loginPass').value = session.password;
         handleLogin(true);
@@ -614,6 +627,13 @@
       window._t = setTimeout(() => { el.style.display = 'none'; }, 3400);
     }
 
+    function toggleGuide() {
+      const box = document.getElementById('guideFlowBox');
+      const txt = document.getElementById('guideToggleText');
+      const isHidden = box.classList.toggle('hidden');
+      txt.textContent = isHidden ? 'Показать инструкцию ▼' : 'Свернуть ▲';
+    }
+
     function toggleHour(el, h) {
       el.classList.toggle('selected');
       const inp = document.getElementById('addTimesInput');
@@ -621,63 +641,15 @@
       arr = arr.includes(h) ? arr.filter(x => x !== h) : [...arr, h].sort();
       inp.value = arr.join(', ');
     }
-    function switchAuthMode(mode) {
-      document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
-      document.getElementById('registerForm').classList.toggle('hidden', mode !== 'register');
-      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
-      document.getElementById('tabRegBtn').classList.toggle('active', mode === 'register');
-    }
-
-    async function handleRegister() {
-      const url = document.getElementById('scriptUrlInput').value.trim();
-      const spec = document.getElementById('regSpec').value.trim();
-      const login = document.getElementById('regUser').value.trim();
-      const password = document.getElementById('regPass').value.trim();
-      const inviteCode = document.getElementById('regCode').value.trim();
-
-      if (!url || !spec || !login || !password || !inviteCode) {
-        notify('Пожалуйста, заполните все поля регистрации');
-        return;
-      }
-
-      const btn = document.getElementById('btnDoReg');
-      btn.disabled = true;
-      btn.textContent = 'Регистрация...';
-
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          body: JSON.stringify({ adminAction: 'register', spec, login, password, inviteCode })
-        });
-        const json = await res.json();
-        if (json.status === 'ok') {
-          session = { url, login, password, user: json.user };
-          saveSession();
-          notify('Аккаунт создан! Выполняется вход...');
-          await enterCabinet();
-          await syncData(true);
-        } else {
-          notify('Ошибка: ' + (json.message || 'Не удалось зарегистрироваться'));
-        }
-      } catch (e) {
-        notify('Ошибка соединения со скриптом');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Зарегистрироваться';
-      }
-    }
-
     async function handleLogin(silent = false) {
-      const url = document.getElementById('scriptUrlInput').value.trim();
       const login = document.getElementById('loginUser').value.trim();
       const password = document.getElementById('loginPass').value.trim();
 
-      if (!url || !login || !password) {
-        if (!silent) notify('Укажите ссылку скрипта, логин и пароль');
+      if (!login || !password) {
+        if (!silent) notify('Введите логин и пароль');
         return;
       }
 
-      session.url = url;
       session.login = login;
       session.password = password;
 
@@ -696,7 +668,6 @@
     }
 
     function saveSession() {
-      localStorage.setItem('npb_url', session.url);
       localStorage.setItem('npb_login', session.login);
       localStorage.setItem('npb_pass', session.password);
     }
@@ -757,7 +728,7 @@
 
       try {
         const base64 = await compressImage(file, 400);
-        const res = await fetch(session.url, {
+        const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           body: JSON.stringify({
             adminAction: 'upload_avatar',
@@ -808,12 +779,12 @@
     async function syncData(silent = false) {
       try {
         if (!silent) notify('Синхронизация с таблицей...');
-        const q = `${session.url}?action=admin_data&login=${encodeURIComponent(session.login)}&password=${encodeURIComponent(session.password)}`;
+        const q = `${SCRIPT_URL}?action=admin_data&login=${encodeURIComponent(session.login)}&password=${encodeURIComponent(session.password)}`;
         const res = await fetch(q);
         const json = await res.json();
 
         if (json.status !== 'ok') {
-          if (!silent) notify('Ошибка: ' + (json.message || 'Доступ запрещён'));
+          if (!silent) notify('Ошибка: ' + (json.message || 'Неверный логин или пароль'));
           return false;
         }
 
@@ -873,7 +844,7 @@
       btn.textContent = 'Публикация...';
 
       try {
-        const res = await fetch(session.url, {
+        const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           body: JSON.stringify({
             adminAction: 'add_slot',
@@ -958,7 +929,7 @@
       };
       closeEditModal();
       notify('Сохранение изменений...');
-      const res = await fetch(session.url, { method: 'POST', body: JSON.stringify(payload) });
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
       const json = await res.json();
       if (json.status === 'ok') await syncData(true);
       else notify('Ошибка: ' + json.message);
@@ -967,7 +938,7 @@
     async function removeSlot(rowId) {
       if (!confirm('Удалить эту запись из графика?')) return;
       notify('Удаление...');
-      const res = await fetch(session.url, {
+      const res = await fetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({ adminAction: 'delete_slot', login: session.login, password: session.password, row: rowId })
       });
