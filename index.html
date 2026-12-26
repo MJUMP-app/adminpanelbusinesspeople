@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет специалиста — Новая помощь бизнесу • Пермский край</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --accent: #00a8b5;
+      --accent-dark: #008994;
+      --accent-soft: #e6f7f8;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 24, 39, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
+    .hidden { display: none !important; }
+    /* Верхняя шапка */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, #0077ff 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand-meta { display: flex; flex-direction: column; }
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent-dark);
+    }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 12px 4px 6px;
+      border-radius: 99px;
+    }
+    .avatar-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+    .avatar-fallback {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Поля и кнопки */
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .field-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .input, .select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      transition: all 0.2s;
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .input[readonly] { background: var(--surface-soft); color: var(--text-secondary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; font-size: 13px; }
+    .btn-ghost:hover { background: var(--surface-soft); border-color: #d1d5db; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); padding: 7px 12px; font-size: 13px; }
+    .btn-danger:hover { background: #fee2e2; }
+    /* Экран входа и регистрации */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .auth-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 450px;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+    .auth-top { text-align: center; margin-bottom: 24px; }
+    .auth-top .brand-logo { margin: 0 auto 12px; width: 50px; height: 50px; font-size: 16px; }
+    .auth-top h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .auth-top p { font-size: 13px; color: var(--muted); }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .auth-tab {
+      padding: 9px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--muted);
+      border: none;
+      background: transparent;
+      transition: 0.2s;
+    }
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    /* Основной контейнер кабинета */
+    .main-wrap { max-width: 1200px; margin: 28px auto; padding: 0 20px 60px; }
+
+    .nav-pills { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .nav-pill {
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .layout-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-title { font-size: 17px; font-weight: 700; }
+
+    /* Чипы часов */
+    .chips-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .time-chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.15s;
+    }
+    .time-chip:hover { border-color: var(--accent); }
+    .time-chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    /* Таблица графика */
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      text-align: left;
+      padding: 12px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 14px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .slot-tag {
+      display: inline-block;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-free { background: var(--success-bg); color: var(--success-text); }
+    .status-busy { background: var(--danger-bg); color: var(--danger-text); }
+
+    /* Карточки заявок клиентов */
+    .lead-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      transition: 0.2s;
+    }
+    .lead-item:hover { border-color: #cbd5e1; }
+    .lead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+    .lead-code { font-weight: 800; color: var(--accent-dark); font-size: 15px; }
+    .lead-time-badge {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .lead-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .lead-note {
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Модалка и тост */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-md);
+    }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--text); color: #fff;
+      padding: 13px 20px; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500;
+      box-shadow: var(--shadow-md); z-index: 100; display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- ЭКРАН АВТОРИЗАЦИИ И РЕГИСТРАЦИИ -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-top">
+        <div class="brand-logo">НПБ</div>
+        <div class="brand-kicker">ПАРТИЯ НОВЫЕ ЛЮДИ • ПЕРМСКИЙ КРАЙ</div>
+        <h1>Новая помощь бизнесу</h1>
+        <p>Кабинет эксперта для управления графиком и заявками</p>
+      </div>
+
+      <div class="auth-switch">
+        <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">Вход</button>
+        <button type="button" class="auth-tab" id="tabRegBtn" onclick="switchAuthMode('register')">Регистрация</button>
+      </div>
+
+      <div class="field">
+        <label>Ссылка на Google Apps Script</label>
+        <input type="url" id="scriptUrlInput" class="input" placeholder="https://google.com">
+      </div>
+
+      <!-- ФОРМА ВХОДА -->
+      <div id="loginForm">
+        <div class="field">
+          <label>Логин</label>
+          <input type="text" id="loginUser" class="input" placeholder="Введите ваш логин">
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" id="loginPass" class="input" placeholder="Введите пароль">
+        </div>
+        <button type="button" class="btn btn-primary" id="btnDoLogin" onclick="handleLogin()">Войти в кабинет</button>
+      </div>
+
+      <!-- ФОРМА РЕГИСТРАЦИИ -->
+      <div id="registerForm" class="hidden">
+        <div class="field">
+          <label>ФИО специалиста (как на сайте)</label>
+          <input type="text" id="regSpec" class="input" placeholder="Например: Мухамова Юлия Артуровна">
+          <div class="field-hint">Указывайте точное ФИО, чтобы заявки привязывались к вам</div>
+        </div>
+        <div class="field">
+          <label>Придумайте логин</label>
+          <input type="text" id="regUser" class="input" placeholder="Например: mukhamova">
+        </div>
+        <div class="field">
+          <label>Придумайте пароль</label>
+          <input type="password" id="regPass" class="input" placeholder="Минимум 6 символов">
+        </div>
+        <div class="field">
+          <label>Код приглашения от координатора</label>
+          <input type="text" id="regCode" class="input" placeholder="Код доступа (например: NPB2026)">
+        </div>
+        <button type="button" class="btn btn-primary" id="btnDoReg" onclick="handleRegister()">Зарегистрироваться</button>
+      </div>
+    </div>
+  </div>
+  <!-- ОСНОВНОЙ КАБИНЕТ СПЕЦИАЛИСТА -->
+  <div id="cabinetScreen" class="hidden">
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand-box">
+          <div class="brand-logo">НПБ</div>
+          <div class="brand-meta">
+            <span class="brand-kicker">ПАРТИЯ НОВЫЕ ЛЮДИ • ПЕРМСКИЙ КРАЙ</span>
+            <span class="brand-title">Новая помощь бизнесу — Управление приёмом</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="profile-chip">
+            <img id="userAvatarImg" class="avatar-img hidden" src="" alt="Фото">
+            <span id="userAvatarFallback" class="avatar-fallback">Э</span>
+            <span id="currentUserBadge" style="font-size:13px; font-weight:600; color:var(--text-secondary);">Специалист</span>
+            <button type="button" class="btn btn-ghost" style="padding:4px 10px; font-size:12px; border-radius:99px;" onclick="document.getElementById('avatarFileInput').click()">📷 Фото</button>
+            <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+          </div>
+
+          <button type="button" class="btn btn-ghost" onclick="syncData()">↻ Обновить</button>
+          <button type="button" class="btn btn-ghost" onclick="logout()">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <div class="nav-pills">
+        <button type="button" class="nav-pill active" id="navSched" onclick="switchSection('schedule')">1. Расписание приёма</button>
+        <button type="button" class="nav-pill" id="navLeads" onclick="switchSection('leads')">2. Записи клиентов (<span id="leadsCounter">0</span>)</button>
+      </div>
+      <!-- РАЗДЕЛ 1: ГРАФИК -->
+      <section id="sectionSchedule" class="layout-grid">
+        <div class="card">
+          <div class="step-head">
+            <div class="step-num">1</div>
+            <div class="step-title">Выставить свободное время</div>
+          </div>
+
+          <div class="field">
+            <label>Специалист</label>
+            <input type="text" id="addSpecInput" list="specOptions" class="input" placeholder="ФИО специалиста">
+            <datalist id="specOptions"></datalist>
+          </div>
+
+          <div class="field">
+            <label>Дата консультации</label>
+            <input type="date" id="addDateInput" class="input">
+          </div>
+
+          <div class="field">
+            <label>Свободные часы приёма</label>
+            <input type="text" id="addTimesInput" class="input" placeholder="10:00, 12:00, 15:00">
+            <div class="chips-grid" id="hourChips"></div>
+          </div>
+
+          <div class="field">
+            <label>Фото специалиста (подставится из профиля автоматически)</label>
+            <input type="text" id="addAvatarInput" class="input" placeholder="Автоматически или вставьте ссылку">
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btnAddSlot" onclick="createSlot()">Опубликовать слоты на сайт</button>
+        </div>
+
+        <div class="card">
+          <div class="step-head" style="justify-content:space-between; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="step-num">2</div>
+              <div class="step-title">Актуальный график в таблице</div>
+            </div>
+            <select id="schedFilterSpec" class="select" style="width:auto; min-width:210px;" onchange="renderScheduleTable()">
+              <option value="">Все специалисты</option>
+            </select>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Специалист</th>
+                  <th>Дата</th>
+                  <th>Доступное время</th>
+                  <th>Статус</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody">
+                <tr><td colspan="5" style="text-align:center; color:var(--muted);">Загрузка данных...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- РАЗДЕЛ 2: ЗАЯВКИ КЛИЕНТОВ -->
+      <section id="sectionLeads" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+            <div class="step-head" style="margin:0;">
+              <div class="step-num">★</div>
+              <div class="step-title">Заявки предпринимателей</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <select id="leadsFilterSpec" class="select" style="width:auto; min-width:200px;" onchange="renderLeadsList()">
+                <option value="">Все специалисты</option>
+              </select>
+              <input type="text" id="leadsSearchInput" class="input" style="width:240px;" placeholder="Поиск по имени, номеру, теме..." oninput="renderLeadsList()">
+            </div>
+          </div>
+          <div id="leadsListBox"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ СЛОТА -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:16px;">Редактировать запись графика</h3>
+      <input type="hidden" id="editRowId">
+      <div class="field">
+        <label>Специалист</label>
+        <input type="text" id="editSpecInput" class="input">
+      </div>
+      <div class="field">
+        <label>Дата (ДД.ММ.ГГГГ)</label>
+        <input type="text" id="editDateInput" class="input">
+      </div>
+      <div class="field">
+        <label>Свободное время (через запятую)</label>
+        <input type="text" id="editTimesInput" class="input">
+      </div>
+      <div class="field">
+        <label>Статус</label>
+        <select id="editStatusInput" class="select">
+          <option value="Свободно">Свободно</option>
+          <option value="Занято">Занято</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ссылка на фото</label>
+        <input type="text" id="editAvatarInput" class="input">
+      </div>
+      <div style="display:flex; gap:10px; margin-top:20px;">
+        <button type="button" class="btn btn-primary" onclick="submitEditSlot()">Сохранить</button>
+        <button type="button" class="btn btn-ghost" onclick="closeEditModal()">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script>
+    // Вставь сюда свою ссылку Google Apps Script, чтобы она подставлялась автоматически:
+    const DEFAULT_SCRIPT_URL = '';
+
+    let session = {
+      url: localStorage.getItem('npb_url') || DEFAULT_SCRIPT_URL,
+      login: localStorage.getItem('npb_login') || '',
+      password: localStorage.getItem('npb_pass') || '',
+      user: null
+    };
+
+    let appData = { schedule: [], leads: [] };
+    const HOURS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('scriptUrlInput').value = session.url;
+      document.getElementById('addDateInput').value = new Date().toISOString().split('T')[0];
+
+      const chipsBox = document.getElementById('hourChips');
+      chipsBox.innerHTML = HOURS.map(h => `<div class="time-chip" onclick="toggleHour(this, '${h}')">${h}</div>`).join('');
+
+      if (session.url && session.login && session.password) {
+        document.getElementById('loginUser').value = session.login;
+        document.getElementById('loginPass').value = session.password;
+        handleLogin(true);
+      }
+    });
+
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = 'none'; }, 3400);
+    }
+
+    function toggleHour(el, h) {
+      el.classList.toggle('selected');
+      const inp = document.getElementById('addTimesInput');
+      let arr = inp.value.split(',').map(x => x.trim()).filter(Boolean);
+      arr = arr.includes(h) ? arr.filter(x => x !== h) : [...arr, h].sort();
+      inp.value = arr.join(', ');
+    }
+    function switchAuthMode(mode) {
+      document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('registerForm').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegBtn').classList.toggle('active', mode === 'register');
+    }
+
+    async function handleRegister() {
+      const url = document.getElementById('scriptUrlInput').value.trim();
+      const spec = document.getElementById('regSpec').value.trim();
+      const login = document.getElementById('regUser').value.trim();
+      const password = document.getElementById('regPass').value.trim();
+      const inviteCode = document.getElementById('regCode').value.trim();
+
+      if (!url || !spec || !login || !password || !inviteCode) {
+        notify('Пожалуйста, заполните все поля регистрации');
+        return;
+      }
+
+      const btn = document.getElementById('btnDoReg');
+      btn.disabled = true;
+      btn.textContent = 'Регистрация...';
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          body: JSON.stringify({ adminAction: 'register', spec, login, password, inviteCode })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          session = { url, login, password, user: json.user };
+          saveSession();
+          notify('Аккаунт создан! Выполняется вход...');
+          await enterCabinet();
+          await syncData(true);
+        } else {
+          notify('Ошибка: ' + (json.message || 'Не удалось зарегистрироваться'));
+        }
+      } catch (e) {
+        notify('Ошибка соединения со скриптом');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Зарегистрироваться';
+      }
+    }
+
+    async function handleLogin(silent = false) {
+      const url = document.getElementById('scriptUrlInput').value.trim();
+      const login = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value.trim();
+
+      if (!url || !login || !password) {
+        if (!silent) notify('Укажите ссылку скрипта, логин и пароль');
+        return;
+      }
+
+      session.url = url;
+      session.login = login;
+      session.password = password;
+
+      const btn = document.getElementById('btnDoLogin');
+      btn.disabled = true;
+      btn.textContent = 'Проверка доступа...';
+
+      const ok = await syncData(silent);
+      btn.disabled = false;
+      btn.textContent = 'Войти в кабинет';
+
+      if (ok) {
+        saveSession();
+        await enterCabinet();
+      }
+    }
+
+    function saveSession() {
+      localStorage.setItem('npb_url', session.url);
+      localStorage.setItem('npb_login', session.login);
+      localStorage.setItem('npb_pass', session.password);
+    }
+
+    function logout() {
+      localStorage.removeItem('npb_login');
+      localStorage.removeItem('npb_pass');
+      session.login = '';
+      session.password = '';
+      session.user = null;
+      document.getElementById('cabinetScreen').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
+    function updateAvatarUI(avatarUrl, specName) {
+      const img = document.getElementById('userAvatarImg');
+      const fb = document.getElementById('userAvatarFallback');
+      const addInp = document.getElementById('addAvatarInput');
+
+      if (avatarUrl) {
+        img.src = avatarUrl;
+        img.classList.remove('hidden');
+        fb.classList.add('hidden');
+        if (addInp && !addInp.value) addInp.value = avatarUrl;
+      } else {
+        img.classList.add('hidden');
+        fb.classList.remove('hidden');
+        fb.textContent = (specName || 'Э').trim().charAt(0).toUpperCase();
+      }
+    }
+
+    function compressImage(file, maxSize = 400) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+            else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      notify('Загрузка и сохранение фото...');
+
+      try {
+        const base64 = await compressImage(file, 400);
+        const res = await fetch(session.url, {
+          method: 'POST',
+          body: JSON.stringify({
+            adminAction: 'upload_avatar',
+            login: session.login,
+            password: session.password,
+            fileData: base64,
+            fileType: 'image/jpeg'
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'ok' && json.avatar) {
+          session.user.avatar = json.avatar;
+          document.getElementById('addAvatarInput').value = json.avatar;
+          updateAvatarUI(json.avatar, session.user.spec);
+          notify('Аватар сохранён и обновлён на сайте!');
+          await syncData(true);
+        } else {
+          notify('Ошибка: ' + (json.message || 'Не удалось загрузить фото'));
+        }
+      } catch (err) {
+        notify('Ошибка обработки изображения');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    async function enterCabinet() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('cabinetScreen').classList.remove('hidden');
+
+      const u = session.user;
+      const isAdmin = u && u.role === 'admin';
+      document.getElementById('currentUserBadge').textContent = isAdmin
+        ? `Координатор: ${u.spec}`
+        : u.spec;
+
+      updateAvatarUI(u ? u.avatar : '', u ? u.spec : '');
+
+      const specInp = document.getElementById('addSpecInput');
+      if (!isAdmin && u) {
+        specInp.value = u.spec;
+        specInp.readOnly = true;
+      } else {
+        specInp.readOnly = false;
+      }
+    }
+
+    async function syncData(silent = false) {
+      try {
+        if (!silent) notify('Синхронизация с таблицей...');
+        const q = `${session.url}?action=admin_data&login=${encodeURIComponent(session.login)}&password=${encodeURIComponent(session.password)}`;
+        const res = await fetch(q);
+        const json = await res.json();
+
+        if (json.status !== 'ok') {
+          if (!silent) notify('Ошибка: ' + (json.message || 'Доступ запрещён'));
+          return false;
+        }
+
+        session.user = json.user;
+        appData.schedule = json.schedule || [];
+        appData.leads = json.leads || [];
+        updateAvatarUI(session.user.avatar, session.user.spec);
+        updateSpecialistFilters();
+        renderScheduleTable();
+        renderLeadsList();
+        if (!silent) notify('Данные актуальны');
+        return true;
+      } catch (e) {
+        if (!silent) notify('Не удалось подключиться к Google Таблице');
+        return false;
+      }
+    }
+
+    function updateSpecialistFilters() {
+      const set = new Set();
+      appData.schedule.forEach(s => { if (s.spec) set.add(s.spec); });
+
+      const dl = document.getElementById('specOptions');
+      const f1 = document.getElementById('schedFilterSpec');
+      const f2 = document.getElementById('leadsFilterSpec');
+      const v1 = f1.value, v2 = f2.value;
+
+      dl.innerHTML = '';
+      f1.innerHTML = '<option value="">Все специалисты</option>';
+      f2.innerHTML = '<option value="">Все специалисты</option>';
+
+      set.forEach(sp => {
+        dl.innerHTML += `<option value="${esc(sp)}">`;
+        f1.innerHTML += `<option value="${esc(sp)}">${esc(sp)}</option>`;
+        f2.innerHTML += `<option value="${esc(sp)}">${esc(sp)}</option>`;
+      });
+      f1.value = v1;
+      f2.value = v2;
+    }
+
+    async function createSlot() {
+      const spec = document.getElementById('addSpecInput').value.trim();
+      const rawDate = document.getElementById('addDateInput').value.trim();
+      const times = document.getElementById('addTimesInput').value.trim();
+      const avatar = document.getElementById('addAvatarInput').value.trim();
+
+      if (!spec || !rawDate || !times) {
+        notify('Укажите специалиста, дату и свободные часы');
+        return;
+      }
+
+      const [y, m, d] = rawDate.split('-');
+      const dateRu = (y && m && d) ? `${d}.${m}.${y}` : rawDate;
+
+      const btn = document.getElementById('btnAddSlot');
+      btn.disabled = true;
+      btn.textContent = 'Публикация...';
+
+      try {
+        const res = await fetch(session.url, {
+          method: 'POST',
+          body: JSON.stringify({
+            adminAction: 'add_slot',
+            login: session.login,
+            password: session.password,
+            spec, date: dateRu, times, status: 'Свободно', avatar
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          notify('Время опубликовано на основном сайте!');
+          document.getElementById('addTimesInput').value = '';
+          document.querySelectorAll('.time-chip.selected').forEach(c => c.classList.remove('selected'));
+          await syncData(true);
+        } else {
+          notify('Ошибка: ' + json.message);
+        }
+      } catch (e) {
+        notify('Ошибка сохранения');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Опубликовать слоты на сайт';
+      }
+    }
+    function renderScheduleTable() {
+      const tbody = document.getElementById('scheduleTableBody');
+      const filter = document.getElementById('schedFilterSpec').value;
+      const rows = appData.schedule.filter(r => !filter || r.spec === filter);
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Слотов пока нет</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const busy = r.status.toLowerCase() === 'занято';
+        const tags = r.times.split(/[,;]+/).map(t => t.trim()).filter(Boolean)
+          .map(t => `<span class="slot-tag">${esc(t)}</span>`).join('');
+        return `
+          <tr>
+            <td><strong>${esc(r.spec)}</strong></td>
+            <td>${esc(r.date)}</td>
+            <td>${tags || '—'}</td>
+            <td><span class="status-badge ${busy ? 'status-busy' : 'status-free'}">${esc(r.status)}</span></td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-ghost" onclick="openEditModal(${r.row})">Изменить</button>
+              <button type="button" class="btn btn-danger" onclick="removeSlot(${r.row})">Удалить</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openEditModal(rowId) {
+      const item = appData.schedule.find(s => s.row === rowId);
+      if (!item) return;
+      document.getElementById('editRowId').value = item.row;
+      document.getElementById('editSpecInput').value = item.spec;
+      document.getElementById('editSpecInput').readOnly = (session.user.role !== 'admin');
+      document.getElementById('editDateInput').value = item.date;
+      document.getElementById('editTimesInput').value = item.times;
+      document.getElementById('editStatusInput').value = item.status.toLowerCase() === 'занято' ? 'Занято' : 'Свободно';
+      document.getElementById('editAvatarInput').value = item.avatar;
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    async function submitEditSlot() {
+      const payload = {
+        adminAction: 'update_slot',
+        login: session.login,
+        password: session.password,
+        row: Number(document.getElementById('editRowId').value),
+        spec: document.getElementById('editSpecInput').value.trim(),
+        date: document.getElementById('editDateInput').value.trim(),
+        times: document.getElementById('editTimesInput').value.trim(),
+        status: document.getElementById('editStatusInput').value,
+        avatar: document.getElementById('editAvatarInput').value.trim()
+      };
+      closeEditModal();
+      notify('Сохранение изменений...');
+      const res = await fetch(session.url, { method: 'POST', body: JSON.stringify(payload) });
+      const json = await res.json();
+      if (json.status === 'ok') await syncData(true);
+      else notify('Ошибка: ' + json.message);
+    }
+
+    async function removeSlot(rowId) {
+      if (!confirm('Удалить эту запись из графика?')) return;
+      notify('Удаление...');
+      const res = await fetch(session.url, {
+        method: 'POST',
+        body: JSON.stringify({ adminAction: 'delete_slot', login: session.login, password: session.password, row: rowId })
+      });
+      const json = await res.json();
+      if (json.status === 'ok') await syncData(true);
+      else notify('Ошибка: ' + json.message);
+    }
+
+    function renderLeadsList() {
+      const box = document.getElementById('leadsListBox');
+      const q = document.getElementById('leadsSearchInput').value.toLowerCase().trim();
+      const sp = document.getElementById('leadsFilterSpec').value;
+      document.getElementById('leadsCounter').textContent = appData.leads.length;
+
+      const list = appData.leads.filter(l => {
+        const okSpec = !sp || (l.slot && l.slot.includes(sp));
+        const okQ = !q || [l.name, l.contact, l.id, l.topics, l.city].some(v => v && v.toLowerCase().includes(q));
+        return okSpec && okQ;
+      });
+
+      if (!list.length) {
+        box.innerHTML = '<p style="color:var(--muted); text-align:center; padding:24px;">Записей не найдено</p>';
+        return;
+      }
+
+      box.innerHTML = list.map(l => {
+        const fileLink = (l.files && l.files.startsWith('http'))
+          ? `<a href="${esc(l.files)}" target="_blank" style="color:var(--accent-dark); font-weight:700; text-decoration:none;">📎 Открыть документы клиента</a>`
+          : (l.files ? `<span style="color:var(--muted); font-size:13px;">${esc(l.files)}</span>` : '');
+
+        return `
+          <div class="lead-item">
+            <div class="lead-top">
+              <div>
+                <span class="lead-code">${esc(l.id || 'Заявка')}</span>
+                <span style="color:var(--muted); font-size:13px; margin-left:8px;">${esc(l.createdAt)}</span>
+              </div>
+              <span class="lead-time-badge">🕒 ${esc(l.slot)}</span>
+            </div>
+            <div class="lead-meta-grid">
+              <div><strong>Клиент:</strong> ${esc(l.name)}</div>
+              <div><strong>Контакт:</strong> ${esc(l.contact)}</div>
+              <div><strong>Формат:</strong> ${esc(l.format)}</div>
+              <div><strong>Тема:</strong> ${esc(l.topics)}</div>
+              ${l.city ? `<div><strong>Округ:</strong> ${esc(l.city)}</div>` : ''}
+            </div>
+            ${l.desc ? `<div class="lead-note"><strong>Суть обращения:</strong> ${esc(l.desc)}</div>` : ''}
+            ${fileLink ? `<div style="margin-top:10px;">${fileLink}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchSection(sec) {
+      document.getElementById('sectionSchedule').classList.toggle('hidden', sec !== 'schedule');
+      document.getElementById('sectionLeads').classList.toggle('hidden', sec !== 'leads');
+      document.getElementById('navSched').classList.toggle('active', sec === 'schedule');
+      document.getElementById('navLeads').classList.toggle('active', sec === 'leads');
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
