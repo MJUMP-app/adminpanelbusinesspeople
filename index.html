@@ -181,7 +181,6 @@
       text-align: center;
     }
 
-    /* Блок пошаговой инструкции со стрелочками */
     .guide-banner {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -409,6 +408,33 @@
   </style>
 </head>
 <body>
+  <!-- ЭКРАН ВХОДА В КАБИНЕТ -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-top">
+        <div class="brand-logo">НПБ</div>
+        <div class="brand-kicker">ПАРТИЯ НОВЫЕ ЛЮДИ • ПЕРМСКИЙ КРАЙ</div>
+        <h1>Новая помощь бизнесу</h1>
+        <p>Вход в личный кабинет эксперта</p>
+      </div>
+
+      <div id="loginForm">
+        <div class="field">
+          <label>Логин</label>
+          <input type="text" id="loginUser" class="input" placeholder="Введите выданный логин" onkeydown="if(event.key==='Enter') handleLogin()">
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" id="loginPass" class="input" placeholder="Введите пароль" onkeydown="if(event.key==='Enter') handleLogin()">
+        </div>
+        <button type="button" class="btn btn-primary" id="btnDoLogin" onclick="handleLogin()">Войти в кабинет</button>
+      </div>
+
+      <div class="auth-notice">
+        Логин и пароль выдаются координатором проекта <strong>«Новая помощь бизнесу»</strong>.
+      </div>
+    </div>
+  </div>
   <!-- ОСНОВНОЙ КАБИНЕТ СПЕЦИАЛИСТА -->
   <div id="cabinetScreen" class="hidden">
     <header class="header">
